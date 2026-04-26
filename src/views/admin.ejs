@@ -1,0 +1,65 @@
+<section>
+    <h1>Panel admina</h1>
+    <h3>Dodaj uzytkownika</h3>
+    <form action="/auth/register" method="post">
+
+        <label for="username">Login</label>
+        <input id="username" name="username" type="text" required>
+
+        <label for="displayName">Wyswietlana nazwa</label>
+        <input id="displayName" name="displayName" type="text" required>
+
+        <label for="password">Haslo</label>
+        <input id="password" name="password" type="password" required>
+
+        <label for="role">Rola</label>
+        <select id="role" name="role">
+            <option value="user">user</option>
+            <option value="admin">admin</option>
+        </select>
+
+        <button type="submit">Dodaj</button>
+    </form>
+</section>
+
+<section>
+    <h3>Uzytkownicy</h3>
+
+    <% if (usersWithOpenTasks && usersWithOpenTasks.length) { %>
+        <% usersWithOpenTasks.forEach(u=> { %>
+            <div>
+                <h4>
+                    <%= u.user.displayName %> (<%= u.user.username %>)
+                </h4>
+                <p>Rola: <%= u.user.role %>
+                </p>
+
+                
+
+                <h5>Aktywne zadania</h5>
+                <% if (u.openTasks.length) { %>
+                    <ul>
+                        <% u.openTasks.forEach(task=> { %>
+                            <li>
+                                <strong>
+                                    <%= task.description %>
+                                </strong>
+                                (od <%= new Date(task.startTime) %>)
+                            </li>
+                            <% }) %>
+                    </ul>
+                    
+                    <% } else { %>
+                        <p>Brak aktywnych zadan.</p>
+                        <% } %>
+                        
+                        <form action="/admin/delete/<%= u.user._id %>" method="post">
+                            <button type="submit">Usun uzytkownika</button>
+                        </form>
+                        <br><hr><br>
+            </div>
+            <% }) %>
+    <% } else { %>
+        <p>Brak uzytkownikow.</p>
+    <% } %>
+</section>

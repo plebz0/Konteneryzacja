@@ -1,0 +1,28 @@
+<section>
+    <h2>Dashboard</h2>
+    <p>Podglad aktualnego zadania i szybkie akcje.</p>
+</section>
+
+<section>
+    <h3>Aktywne zadania</h3>
+
+    <% if (openEntries && openEntries.length) { %>
+        <% openEntries.forEach(e => { %>
+            <div>
+                Opis:<%= e.description %>               
+                <p>Start: <%= new Date(e.startTime) %>
+                </p>
+                <form action="/worklogs/end" method="post">
+                    <input type="hidden" name="entryId" value="<%= e._id %>">
+                    <button type="submit">Zakoncz zadanie</button>
+                </form>
+            </div>
+            <% }) %>
+    <% } else { %>
+        <div>
+            <h4>Brak aktywnego zadania</h4>
+            <p>Przejdz do do Dodaj zadania</p>
+            <a href="/worklogs">Przejdz do Dodaj zadania</a>
+        </div>
+        <% } %>
+</section>

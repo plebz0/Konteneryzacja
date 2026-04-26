@@ -1,0 +1,20 @@
+<section>
+    <h2>Historia zadan</h2>
+    <p>Zakonczone zadania uzytkownika.</p>
+</section>
+
+<section>
+    <% if (entries && entries.length) { %>
+        <% entries.forEach(e=> { %>
+            <div>
+                <h3>
+                    <%= e.description %>
+                </h3>
+                <p>Start: <%= new Date(e.startTime) %></p>
+                <p>Koniec: <%= new Date(e.endTime) %></p>
+            </div>
+        <% }) %>
+    <% } else { %>
+        <p>Brak zakonczonych zadan.</p>
+    <% } %>
+</section>

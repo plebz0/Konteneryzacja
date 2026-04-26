@@ -1,0 +1,22 @@
+<header>
+    <h1><%= appName %></h1>
+    <% if(currentUser) { %>
+        <h2> <%= currentUser.displayName %> | <%= currentRole %> </h2>
+    <% } %>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/worklogs">Dodaj zadania</a>
+        <a href="/worklogs/history">Historia</a>
+
+        <% if(currentRole === 'admin') { %>
+            <a href="/admin">Panel admina</a>
+        <% } %>
+
+        <% if(currentUser) { %>
+            <a href="/auth/logout">Wyloguj</a>
+        <% } else { %>
+            <a href="/auth/login">Zaloguj</a>
+        <% } %>
+    </nav>
+</header>
